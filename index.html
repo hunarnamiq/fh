@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -185,13 +184,25 @@
             .style-circle { border-width: 6px; }
         }
 
+        /* --- PRINT SETTINGS START --- */
+        @page {
+            /* This is the magic rule that removes default browser URLs and dates from headers/footers */
+            size: auto;
+            margin: 0mm; 
+        }
+
         @media print {
-            .menu-container { box-shadow: none; margin: 0; width: 100%; padding: 40px; border: none; }
+            body {
+                /* Add margin back to the body so the printed page content has a nice border */
+                margin: 1.5cm;
+            }
+            .menu-container { box-shadow: none; margin: 0; width: 100%; padding: 0px; border: none; }
             .menu-table td { border-bottom: 1px solid #eee; }
             /* Force table rows to stay on one page */
             tr { break-inside: avoid !important; page-break-inside: avoid !important; }
             section { break-inside: auto; }
         }
+        /* --- PRINT SETTINGS END --- */
     </style>
 </head>
 <body>
@@ -216,98 +227,37 @@
         const allItemsRaw = [
             { name: "Chicken Shawarma", desc: "Roasted boneless chicken, marinated with lemon and garlic.", price: "$9.49", cat: "shawarma" },
             { name: "Beef Shawarma", desc: "Roasted boneless beef, marinated with lemon and onion.", price: "$11.49", cat: "shawarma" },
-            { name: "Mixed Shawarma", desc: "Combination of roasted beef and chicken shawarma.", price: "$11.49", cat: "shawarma" },
-            { name: "Chicken Shawarma & Lamb Shish", desc: "Chicken shawarma paired with lamb cubes.", price: "$11.89", cat: "shawarma" },
-            { name: "Chicken Shawarma & Chicken Shish", desc: "Chicken shawarma paired with chicken cubes.", price: "$10.89", cat: "shawarma" },
-            { name: "Chicken Shawarma & Lamb Kafta", desc: "Chicken shawarma paired with minced lamb.", price: "$10.99", cat: "shawarma" },
-            { name: "Chicken Shawarma & Wings", desc: "Chicken shawarma served with chicken wings.", price: "$9.99", cat: "shawarma" },
-            { name: "Beef Shawarma & Lamb Shish", desc: "Beef shawarma paired with lamb cubes.", price: "$11.89", cat: "shawarma" },
-            { name: "Beef Shawarma & Chicken Shish", desc: "Beef shawarma paired with chicken cubes.", price: "$11.49", cat: "shawarma" },
-            { name: "Beef Shawarma & Lamb Kafta", desc: "Beef shawarma paired with minced lamb.", price: "$11.99", cat: "shawarma" },
-            { name: "Beef Shawarma & Wings", desc: "Beef shawarma served with chicken wings.", price: "$10.99", cat: "shawarma" },
-            { name: "Mixed Shawarma & Lamb Shish", desc: "Beef and chicken shawarma with lamb cubes.", price: "$12.99", cat: "shawarma" },
-            { name: "Mixed Shawarma & Chicken Shish & Lamb Shish", desc: "Beef, chicken shawarma with chicken and Lamb cubes.", price: "$19.49", cat: "shawarma" },
-            { name: "Mixed Shawarma & Lamb Kafta", desc: "Beef and chicken shawarma with minced Kebab.", price: "$12.99", cat: "shawarma" },
-            { name: "Mixed Shawarma & Wings", desc: "Beef and chicken shawarma with chicken wings.", price: "$11.99", cat: "shawarma" },
 
-            { name: "Chicken Shawarma Wrap", desc: "Wrapped in oven-baked naan with salad and sauce.", price: "$4.99", cat: "wraps" },
-            { name: "Chicken Arabic Sandwich", desc: "Chicken shawarma in Lebanese naan with salad and chips.", price: "$7.99", cat: "wraps" },
-            { name: "Lamb Arabic Sandwich", desc: "Lamb shawarma in Lebanese naan with salad and chips.", price: "$8.89", cat: "wraps" },
-            { name: "Lamb Shawarma Wrap", desc: "Lamb Shawarma Wrapped in oven-baked naan with salad and sauce.", price: "$5.49", cat: "wraps" },
-            { name: "Chicken Shish Wrap", desc: "Chicken skewerd Wrapped in oven-baked naan with salad and sauce.", price: "$5.29", cat: "wraps" },
-            { name: "Lamb Shish Wrap", desc: "Wrapped in oven-baked naan with salad and sauce.", price: "$5.99", cat: "wraps" },
-            { name: "Lamb Kafta Wrap", desc: "minced Kaftra Wrapped in oven-baked naan with salad and sauce. ADANA", price: "$5.89", cat: "wraps" },
-            { name: "Mixed Shawarma Wrap", desc: "Chicken and Lamb Shawarma Wrapped in oven-baked naan with salad and sauce.", price: "$5.99", cat: "wraps" },
             { name: "Falafel Wrap (V)", desc: "Wrapped in oven-baked naan with salad and sauce.", price: "$4.99", cat: "wraps" },
-            { name: "Vegetarian Wrap (V)", desc: "Aubergine and potatoes wrapped in oven-baked naan.", price: "$4.49", cat: "wraps" },
 
             { name: "Fresh Iraqi Samoon (V)", desc: "Traditional freshly baked Iraqi diamond-shaped bread.", price: "$2.49", cat: "iraqi_bread" },
-            { name: "Iraqi Oven Flatbread (V)", desc: "Authentic flatbread baked in a traditional clay oven.", price: "$2.99", cat: "iraqi_bread" },
 
-            { name: "Halal Meat Feast Pizza", desc: "Topped with premium halal ground beef, lamb chunks, peppers, and mozzarella.", price: "$14.99", cat: "pizzas" },
             { name: "Beef Shawarma Pizza", desc: "Our signature beef shawarma, onions, tomatoes, and garlic sauce drizzle.", price: "$13.99", cat: "pizzas" },
             { name: "Chicken Shawarma Pizza", desc: "Roasted chicken shawarma, mushrooms, sweet corn, and mozzarella cheese.", price: "$13.49", cat: "pizzas" },
-            { name: "Veggie Supreme Pizza (V)", desc: "Loaded with bell peppers, olives, mushrooms, onions, and fresh tomatoes.", price: "$12.99", cat: "pizzas" },
-            { name: "Spicy Halal Pepperoni Pizza", desc: "Classic mozzarella base topped with halal beef pepperoni and jalapeños.", price: "$13.99", cat: "pizzas" },
-            { name: "Classic Margherita Pizza (V)", desc: "Rich tomato sauce base topped with double mozzarella and fresh basil.", price: "$11.99", cat: "pizzas" },
 
-            { name: "King Mixed Kebab Special", desc: "Platter of Lamb Kafta, Chicken Shish, Lamb Shish, and Wings with oven-baked Naan and salad.", price: "$18.99", cat: "grills" },
             { name: "Chicken Shish", desc: "Skewered cubes of grilled chicken breast with Naan and salad.", price: "$9.99", cat: "grills" },
             { name: "Lamb Shish", desc: "Cubes of grilled lamb marinated in special herbs with Naan and salad.", price: "$11.89", cat: "grills" },
             { name: "Lamb Kafta Kebab", desc: "Seasoned minced lamb with seasonal herbswith Naan and salad.", price: "$10.99", cat: "grills" },
             { name: "Chicken Wings", desc: "Marinated with lemon, garlic, and herbs with Naan and salad.", price: "$8.99", cat: "grills" },
-            { name: "Lamb Kafta & Chicken Shish", desc: "Minced lamb skewers paired with chicken cubeswith Naan and salad .", price: "$11.49", cat: "grills" },
-            { name: "Lamb Kafta & Wings", desc: "Minced lamb skewers paired with chicken wings with Naan and salad.", price: "$10.99", cat: "grills" },
-            { name: "Lamb Kafta & Drumsticks", desc: "Minced lamb and Chicken Drumsticks with Naan and salad.", price: "$10.49", cat: "grills" },
-            { name: "Lamb & Chicken Shish", desc: "Juicy lamb cubes paired with chicken breast cubes with Naan and salad.", price: "$11.99", cat: "grills" },
-            { name: "Lamb Shish & Kafta", desc: "Grilled lamb cubes with seasoned minced lamb with Naan and salad.", price: "$11.49", cat: "grills" },
-            { name: "Lamb Shish & Wings", desc: "Grilled lamb cubes with flame-grilled chicken wings with Naan and salad.", price: "$10.99", cat: "grills" },
             { name: "Lamb Chops", desc: "Charcoal-grilled, marinated with black pepper and herbs with Naan and salad.", price: "$14.49", cat: "grills" },
 
-            { name: "Lamb On The Bone", desc: "Tender pieces of lamb, slow-cooked in special sauce and herbs. Served with Stew, Salad, Rice & Oven-baked Naan", price: "$9.99", cat: "lamb" },
-            { name: "Lamb On Bone (Large)", desc: "Large tender pieces of lamb, slow-cooked in special sauce. Served with Stew, Salad, Rice & Oven-baked Naan", price: "$12.99", cat: "lamb" },
             { name: "Lamb Shank", desc: "Slow-cooked lamb shank marinated in special herbs. Served with Stew, Salad, Rice & Oven-baked Naan", price: "$13.40", cat: "lamb" },
-            { name: "Tashreeb", desc: "Oven-baked Naan soaked in okra and lamb stew.", price: "$8.89", cat: "lamb" },
-            { name: "Lamb Loin Chops", desc: "BBQ Lamb back loin, marinated with herbs.", price: "$17.99", cat: "lamb" },
-            { name: "Lamb Chopped (Poached)", desc: "BBQ Poached in a lightly spiced vegetable stock.", price: "$16.49", cat: "lamb" },
 
-            { name: "1/4 Chicken", desc: "Oven-roasted quarter chicken. Served with stews, salad, rice, and oven-baked naan.", price: "$8.99", cat: "poultry" },
             { name: "1/2 Chicken With Rice", desc: "Oven-roasted half chicken. Served with stews, salad, rice, and oven-baked naan.", price: "$11.49", cat: "poultry" },
-            { name: "1/2 Chicken with Salad", desc: "Oven-roasted half chicken with salad and naan OR chips.", price: "$6.99", cat: "poultry" },
-            { name: "Mixed Lamb, Chicken And Rice", desc: "Piece of lamb on bone and quarter chicken, oven-roasted.", price: "$13.89", cat: "poultry" },
-            { name: "Biryani", desc: "Fragrant rice with tender pieces of chicken and lamb.", price: "$10.99", cat: "poultry" },
 
-            { name: "Aubergine Stew (V)", desc: "Aubergine, green pepper, and potatoes stew.", price: "$1.99", cat: "stews" },
             { name: "Okra Stew (V)", desc: "Okra cooked in rich tomato sauce.", price: "$1.99", cat: "stews" },
             { name: "Kidney Beans Stew (V)", desc: "Beans cooked in rich tomato sauce.", price: "$1.99", cat: "stews" },
-            { name: "Potato Stew (V)", desc: "Potatoes in tomato sauce with herbs.", price: "$1.99", cat: "stews" },
-            { name: "Apricots In Sauce (V)", desc: "Sweet apricots in special sauce.", price: "$1.99", cat: "stews" },
-            { name: "Courgette Stew (V)", desc: "Courgettes in tomato sauce.", price: "$1.99", cat: "stews" },
-            { name: "Black-Eyed Peas (V)", desc: "Peas in tomato sauce and garlic.", price: "$1.99", cat: "stews" },
-            { name: "Keema", desc: "Minced meat in tomato sauce.", price: "$1.99", cat: "stews" },
-            { name: "Green Beans (V)", desc: "Fresh green beans in sauce.", price: "$1.99", cat: "stews" },
-            { name: "Spinach (V)", desc: "Cooked spinach with garlic and herbs.", price: "$1.99", cat: "stews" },
-            { name: "Chicken Curry", desc: "Chicken curry with potatoes.", price: "$3.99", cat: "stews" },
-            { name: "Vegetarian Stew (V)", desc: "Stew of the day. Served with rice and oven-baked naan.", price: "$5.99", cat: "stews" },
-            { name: "Chickpeas (V)", desc: "Chickpeas.", price: "$1.99", cat: "stews" },
             { name: "Lentil Soup (V)", desc: "Hearty blended lentil soup.", price: "$1.99", cat: "stews" },
             { name: "Falafel (V)", desc: "Deep-fried ground chickpeas and garlic.", price: "$7.49", cat: "stews" },
             { name: "Plate Of Salad (V)", desc: "Fresh seasonal salad.", price: "$3.99", cat: "stews" },
 
-            { name: "Bread (V)", desc: "Fresh oven-baked naan bread.", price: "$1.99", cat: "basics" },
-            { name: "Rice (V)", desc: "White or yellow rice.", price: "$1.99", cat: "basics" },
             { name: "Side: Chips (V)", desc: "Large portion of chips.", price: "$2.99", cat: "basics" },
 
             { name: "Soft Drinks (Can)", desc: "Various canned soda.", price: "$0.99", cat: "extras" },
             { name: "Soft Drinks (1.5L)", desc: "Large bottle of soda.", price: "$2.99", cat: "extras" },
-            { name: "Fresh Juice", desc: "Orange, Apple, or Carrot juice.", price: "$2.49", cat: "extras" },
-            { name: "Baklava", desc: "Traditional sweet pastry (per piece).", price: "$0.99", cat: "extras" },
-            { name: "Ice Cream", desc: "Ben & Jerry's Ice Cream.", price: "$5.99", cat: "extras" },
 
             { name: "Kids: Nuggets", desc: "4 Piece Chicken Nuggets and Chips.", price: "$3.49", cat: "kids" },
-            { name: "Kids: Chicken Shish", desc: "Chicken Shish and Chips.", price: "$4.99", cat: "kids" },
-            { name: "Kids: Beefburger", desc: "Beefburger and Chips.", price: "$4.99", cat: "kids" },
-            { name: "Kids: Falafel (V)", desc: "Falafel and Chips.", price: "$4.99", cat: "kids" }
+            { name: "Kids: Beefburger", desc: "Beefburger and Chips.", price: "$4.99", cat: "kids" }
         ];
 
         const categories = [
@@ -393,5 +343,3 @@
     </script>
 </body>
 </html>
-
-```
